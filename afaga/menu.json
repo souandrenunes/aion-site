@@ -435,7 +435,8 @@
     }
    ],
    "humor": "pra matar a fome",
-   "verbo": "matar a fome"
+   "verbo": "matar a fome",
+   "foto": "fotos/sanduiche.jpg"
   },
   {
    "id": "panquecas",
@@ -453,7 +454,8 @@
      "id": "frutas-vermelhas",
      "nome": "Frutas Vermelhas",
      "descricao": "Dupla de panqueca com geleia de frutas vermelhas, calda de shoyo com maple e limão siciliano.",
-     "preco": 50
+     "preco": 50,
+     "foto": "fotos/panqueca-frutas-vermelhas.jpg"
     },
     {
      "id": "caramelo-toffee",
@@ -462,7 +464,8 @@
      "preco": 50,
      "tags": [
       "novidade"
-     ]
+     ],
+     "foto": "fotos/panqueca-toffee.jpg"
     }
    ],
    "humor": "pra demorar",
@@ -544,7 +547,17 @@
     }
    ],
    "humor": "pra mimar",
-   "verbo": "mimar"
+   "verbo": "mimar",
+   "foto": "fotos/sobremesa-chocolate.jpg"
   }
+ ],
+ "galeria": [
+  "fotos/panqueca-toffee.jpg",
+  "fotos/cadeira.jpg",
+  "fotos/sobremesa-crumble.jpg",
+  "fotos/panqueca-frutas-vermelhas.jpg",
+  "fotos/torrada.jpg",
+  "fotos/sanduiche.jpg",
+  "fotos/sobremesa-chocolate.jpg"
  ]
 }
