@@ -32,7 +32,8 @@ const Q = [
 ];
 const R = {}; let n = -1, enviando = false;
 const form = $('#quiz'), area = $('#pergunta'), btn = form.querySelector('.btn'), erro = $('.erro');
-const evento = e => window.gtag && gtag('event', e);
+// dl.* são lidos pelo GTM; o gtag direto continua alimentando o GA4 antigo do site.
+const evento = e => { (window.dataLayer = window.dataLayer || []).push({event: 'dl.' + e}); window.gtag && gtag('event', e, {send_to: CONFIG.ga4}); };
 function mostra() {
   const q = Q[n];
   erro.textContent = '';
@@ -78,8 +79,8 @@ form.addEventListener('submit', async e => {
   enviando = true; btn.textContent = 'Enviando…';
   await salva(); evento('quiz_completo'); evento('clique_whatsapp');
   const texto = `Oi André! Fiz o diagnóstico. Sou ${R.nome}, da ${R.vidracaria} (${R.cidade}). Quero vender mais: ${R.servicos}.`;
-  location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
-  enviando = false;
+  // pequena espera para os eventos saírem antes de trocar de página
+  setTimeout(() => { enviando = false; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`; }, 800);
 });
 $('.voltar').addEventListener('click', () => { if (Q[n].campos) guarda(); n--; mostra(); });
 mostra();
